@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机点名 | Apple 风格</title>
+    <style>
+        /* 基础样式 - 仿Apple风格 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 主容器 */
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 60px 40px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* 标题样式 */
+        h1 {
+            color: #1d1d1f;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        /* 名字显示区域 */
+        .name-display {
+            font-size: 64px;
+            font-weight: 700;
+            color: #1d1d1f;
+            height: 100px;
+            line-height: 100px;
+            margin: 40px 0;
+            transition: all 0.2s ease;
+        }
+
+        /* 按钮样式 - Apple风格按钮 */
+        .btn {
+            background-color: #0071e3;
+            color: #ffffff;
+            border: none;
+            border-radius: 28px;
+            padding: 14px 32px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            background-color: #0077ed;
+        }
+
+        .btn:active {
+            background-color: #0066cc;
+        }
+
+        .btn:disabled {
+            background-color: #a1a1a6;
+            cursor: not-allowed;
+        }
+
+        /* 动画效果 */
+        @keyframes roll {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .rolling {
+            animation: roll 0.1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>随机点名</h1>
+        <div class="name-display" id="nameDisplay">点击开始</div>
+        <button class="btn" id="startBtn">开始</button>
+        <button class="btn" id="stopBtn" disabled>停止</button>
+    </div>
+
+    <script>
+        // 1. 定义人名列表
+        const names = ['小红', '小明', '小艾'];
+        // 2. 获取DOM元素
+        const nameDisplay = document.getElementById('nameDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        
+        // 3. 定义全局变量
+        let rollInterval; // 存储定时器ID
+        let isRolling = false; // 标记是否正在滚动
+
+        // 4. 随机获取名字函数
+        function getRandomName() {
+            const randomIndex = Math.floor(Math.random() * names.length);
+            return names[randomIndex];
+        }
+
+        // 5. 开始滚动函数
+        function startRolling() {
+            // 禁用开始按钮，启用停止按钮
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            isRolling = true;
+            nameDisplay.classList.add('rolling'); // 添加动画效果
+            
+            // 设置定时器，每隔100ms更新一次名字
+            rollInterval = setInterval(() => {
+                nameDisplay.textContent = getRandomName();
+            }, 100);
+        }
+
+        // 6. 停止滚动函数
+        function stopRolling() {
+            // 启用开始按钮，禁用停止按钮
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            isRolling = false;
+            nameDisplay.classList.remove('rolling'); // 移除动画效果
+            
+            // 清除定时器
+            clearInterval(rollInterval);
+        }
+
+        // 7. 绑定事件监听
+        startBtn.addEventListener('click', startRolling);
+        stopBtn.addEventListener('click', stopRolling);
+    </script>
+</body>
+</html>
